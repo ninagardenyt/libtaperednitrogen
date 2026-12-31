@@ -50,3 +50,31 @@ void count_goldbach_pairs() {
     }
     (void)pairs;
 }
+
+void enumerate_submasks_ascending() {
+    unsigned int mask = 0b1101u;
+    std::vector<unsigned int> order;
+    order.push_back(0u);
+    for (unsigned int sub = mask; sub != 0u; sub = (sub - 1u) & mask) {
+        order.push_back(sub);
+    }
+    for (std::size_t i = 0; i < order.size(); ++i) {
+        for (std::size_t j = i + 1; j < order.size(); ++j) {
+            if (order[j] < order[i]) {
+                unsigned int tmp = order[i];
+                order[i] = order[j];
+                order[j] = tmp;
+            }
+        }
+    }
+    std::size_t result = order.size();
+    (void)result;
+}
+
+void collect_triples() {
+    std::vector<int> values;
+    for (int i = 1; i <= 5; ++i) values.push_back(i * 3);
+    int total = 0;
+    for (std::size_t i = 0; i < values.size(); ++i) total += values[i];
+    (void)total;
+}

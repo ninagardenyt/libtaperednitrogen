@@ -8,5 +8,7 @@ void test_three_points_collinear();
 void simulate_traffic_light_cycle();
 void multiply_three_by_three_matrices();
 void count_goldbach_pairs();
+void enumerate_submasks_ascending();
+void collect_triples();
 
 #endif

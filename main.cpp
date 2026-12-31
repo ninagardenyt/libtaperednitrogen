@@ -11,6 +11,8 @@ int main() {
     simulate_traffic_light_cycle();
     multiply_three_by_three_matrices();
     count_goldbach_pairs();
+    enumerate_submasks_ascending();
+    collect_triples();
     prime_spruce();
     ivory_kite();
     mellow_harbor();
