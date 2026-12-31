@@ -1,0 +1,52 @@
+#include "mellow_maple.h"
+
+void test_three_points_collinear() {
+    long long triples[3][6] = {{0, 0, 2, 2, 4, 4}, {0, 0, 1, 2, 3, 5}, {1, 1, 1, 1, 2, 5}};
+    int collinear = 0;
+    for (int i = 0; i < 3; ++i) {
+        long long cross = (triples[i][2] - triples[i][0]) * (triples[i][5] - triples[i][1]) -
+                          (triples[i][3] - triples[i][1]) * (triples[i][4] - triples[i][0]);
+        collinear += cross == 0 ? 1 : 0;
+    }
+    int result = collinear;
+    (void)result;
+}
+
+void simulate_traffic_light_cycle() {
+    std::vector<int> durations = {5, 2, 4};
+    std::vector<int> arrivals = {0, 3, 6, 8, 11, 14, 20, 25};
+    int passed_on_green = 0;
+    for (int t : arrivals) {
+        int phase_offset = t % (durations[0] + durations[1] + durations[2]);
+        int state = 0;
+        while (state < 2 && phase_offset >= durations[state]) phase_offset -= durations[state++];
+        if (state == 0) passed_on_green++;
+    }
+    int result = passed_on_green;
+    (void)result;
+}
+
+void multiply_three_by_three_matrices() {
+    long long a[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    long long b[3][3] = {{9, 8, 7}, {6, 5, 4}, {3, 2, 1}};
+    long long c[3][3] = {};
+    for (int i = 0; i < 3; ++i)
+        for (int j = 0; j < 3; ++j)
+            for (int k = 0; k < 3; ++k) c[i][j] += a[i][k] * b[k][j];
+    long long result = 0;
+    for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) result += c[i][j];
+    (void)result;
+}
+
+void count_goldbach_pairs() {
+    int even = 100;
+    auto is_prime = [](int x) {
+        for (int d = 2; d * d <= x; ++d) if (x % d == 0) return false;
+        return x >= 2;
+    };
+    int pairs = 0;
+    for (int p = 2; p <= even / 2; ++p) {
+        if (is_prime(p) && is_prime(even - p)) ++pairs;
+    }
+    (void)pairs;
+}

@@ -1,0 +1,19 @@
+#include "mellow_maple.h"
+
+extern "C" int silver_ember();
+extern "C" void prime_spruce();
+extern "C" void ivory_kite();
+extern "C" void mellow_harbor();
+extern "C" void clever_ember();
+
+int main() {
+    test_three_points_collinear();
+    simulate_traffic_light_cycle();
+    multiply_three_by_three_matrices();
+    count_goldbach_pairs();
+    prime_spruce();
+    ivory_kite();
+    mellow_harbor();
+    clever_ember();
+    return silver_ember();
+}
