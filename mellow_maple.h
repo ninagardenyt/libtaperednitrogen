@@ -10,5 +10,7 @@ void multiply_three_by_three_matrices();
 void count_goldbach_pairs();
 void enumerate_submasks_ascending();
 void collect_triples();
+void find_primitive_root_small();
+void sum_pascal_triangle_entries();
 
 #endif

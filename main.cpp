@@ -13,6 +13,8 @@ int main() {
     count_goldbach_pairs();
     enumerate_submasks_ascending();
     collect_triples();
+    find_primitive_root_small();
+    sum_pascal_triangle_entries();
     prime_spruce();
     ivory_kite();
     mellow_harbor();
