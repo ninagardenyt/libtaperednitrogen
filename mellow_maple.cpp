@@ -108,3 +108,38 @@ void sum_pascal_triangle_entries() {
     long long result = total;
     (void)result;
 }
+
+void reorganize_string_no_adjacent() {
+    std::string s = "aabbc";
+    int freq[26] = {0};
+    for (char c : s) ++freq[c - 'a'];
+    std::string result;
+    int prev = -1;
+    for (std::size_t step = 0; step < s.size(); ++step) {
+        int pick = -1;
+        for (int k = 0; k < 26; ++k)
+            if (k != prev && freq[k] > 0 && (pick < 0 || freq[k] > freq[pick])) pick = k;
+        if (pick < 0) { result.clear(); break; }
+        result.push_back(static_cast<char>('a' + pick));
+        --freq[pick];
+        prev = pick;
+    }
+    (void)result;
+}
+
+void morse_code_encode_text() {
+    std::string text = "sos help";
+    const char* table[26] = {".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---", "-.-", ".-..", "--",
+                             "-.", "---", ".--.", "--.-", ".-.", "...", "-", "..-", "...-", ".--", "-..-", "-.--", "--.."};
+    std::string morse;
+    for (char c : text) {
+        if (c >= 'A' && c <= 'Z') c = static_cast<char>(c + 32);
+        if (c >= 'a' && c <= 'z') {
+            if (!morse.empty()) morse.push_back(' ');
+            morse += table[c - 'a'];
+        } else if (c == ' ') {
+            morse += "  ";
+        }
+    }
+    (void)morse.size();
+}

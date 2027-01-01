@@ -12,5 +12,7 @@ void enumerate_submasks_ascending();
 void collect_triples();
 void find_primitive_root_small();
 void sum_pascal_triangle_entries();
+void reorganize_string_no_adjacent();
+void morse_code_encode_text();
 
 #endif

@@ -15,6 +15,8 @@ int main() {
     collect_triples();
     find_primitive_root_small();
     sum_pascal_triangle_entries();
+    reorganize_string_no_adjacent();
+    morse_code_encode_text();
     prime_spruce();
     ivory_kite();
     mellow_harbor();
