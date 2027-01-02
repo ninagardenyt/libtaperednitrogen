@@ -14,5 +14,7 @@ void find_primitive_root_small();
 void sum_pascal_triangle_entries();
 void reorganize_string_no_adjacent();
 void morse_code_encode_text();
+void compute_even_parity_bit();
+void ternary_search_unimodal();
 
 #endif

@@ -143,3 +143,30 @@ void morse_code_encode_text() {
     }
     (void)morse.size();
 }
+
+void compute_even_parity_bit() {
+    unsigned int byte = 0x9Bu;
+    unsigned int folded = byte ^ (byte >> 4);
+    folded ^= folded >> 2;
+    folded ^= folded >> 1;
+    int result = static_cast<int>(folded & 1u);
+    (void)result;
+}
+
+void ternary_search_unimodal() {
+    int curve[15];
+    for (int x = 0; x < 15; ++x) curve[x] = -(x - 9) * (x - 9) + 40 + (x % 2);
+    int lo = 0, hi = 14;
+    int iterations = 0;
+    while (hi - lo > 2) {
+        int m1 = lo + (hi - lo) / 3;
+        int m2 = hi - (hi - lo) / 3;
+        if (curve[m1] < curve[m2]) lo = m1 + 1;
+        else hi = m2 - 1;
+        ++iterations;
+    }
+    int best = lo;
+    for (int k = lo + 1; k <= hi; ++k) if (curve[k] > curve[best]) best = k;
+    (void)iterations;
+    (void)best;
+}

@@ -17,6 +17,8 @@ int main() {
     sum_pascal_triangle_entries();
     reorganize_string_no_adjacent();
     morse_code_encode_text();
+    compute_even_parity_bit();
+    ternary_search_unimodal();
     prime_spruce();
     ivory_kite();
     mellow_harbor();
